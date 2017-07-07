@@ -1,0 +1,1 @@
+[Installation ](https://github.com/xfoxawy/TwoCheckout/wiki#installtion)
