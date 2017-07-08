@@ -85,18 +85,23 @@ the following Walkthrough will guide you to each class normal usage.
 ### Sale
  
 ## Events
-to receive 2checkout Event
+to receive 2Checkout Webhook Event, in your route method.  
+`listenTo` method verifies and returns Event as `Array`.  
+for more info about the return data for each event please review the [Documentation](https://www.2checkout.com/documentation/notifications/).  
 ```php
- example
+public function receive($event_data)
+{
+    $event = TwoCheckout::listenTo($event_data);
+}
 ```
-available Events
-### FraudStatusChanged
-### InvoiceStatusChanged
-### OrderCreated
-### RecurringComplete
-### RecurringInstallmentFailed
-### RecurringInstallmentSuccess
-### RecurringRestarted
-### RecurringStopped
-### RefundIssued
-### ShipStatusChanged
+## Supported Events
+* FraudStatusChanged
+* InvoiceStatusChanged
+* OrderCreated
+* RecurringComplete
+* RecurringInstallmentFailed
+* RecurringInstallmentSuccess
+* RecurringRestarted
+* RecurringStopped
+* RefundIssued
+* ShipStatusChanged
